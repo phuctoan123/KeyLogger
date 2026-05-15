@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs (contain sensitive keystroke data)
+*.log
+log.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config with secrets
+config.json
+*.key
