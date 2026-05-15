@@ -1,89 +1,89 @@
 # Parent Monitor
 
-Ung dung giam sat ban phim minh bach danh cho phu huynh. Giup theo doi hoat dong go phim cua con cai voi giao dien ro rang va bao mat.
+Ứng dụng giám sát bàn phím minh bạch dành cho phụ huynh. Giúp theo dõi hoạt động gõ phím của con cái với giao diện rõ ràng và bảo mật.
 
-## Tinh nang
+## Tính năng
 
-- **Giam sat ban phim minh bach**: Icon system tray luon hien thi, thong bao ro rang cho nguoi dung biet dang duoc giam sat
-- **Ma hoa AES-256**: Du lieu keystroke duoc ma hoa, chi phu huynh doc duoc qua dashboard
-- **Dashboard phu huynh**: Xem log theo ngay, tim kiem, xoa du lieu
-- **Bao ve mat khau**: Can mat khau de mo dashboard hoac tat ung dung
-- **Canh bao tu khoa**: Phat hien va canh bao khi go cac tu khoa nguy hiem (tuy chinh duoc)
-- **Ghi nhan cua so**: Biet keystroke thuoc ung dung nao
+- **Giám sát bàn phím minh bạch**: Icon system tray luôn hiển thị, thông báo rõ ràng cho người dùng biết đang được giám sát
+- **Mã hoá AES-256**: Dữ liệu keystroke được mã hoá, chỉ phụ huynh đọc được qua dashboard
+- **Dashboard phụ huynh**: Xem log theo ngày, tìm kiếm, xoá dữ liệu
+- **Bảo vệ mật khẩu**: Cần mật khẩu để mở dashboard hoặc tắt ứng dụng
+- **Cảnh báo từ khoá**: Phát hiện và cảnh báo khi gõ các từ khoá nguy hiểm (tuỳ chỉnh được)
+- **Ghi nhận cửa sổ**: Biết keystroke thuộc ứng dụng nào
 
-## Cai dat
+## Cài đặt
 
 ```bash
 # Clone repo
 git clone https://github.com/phuctoan123/KeyLogger.git
 cd KeyLogger
 
-# Tao virtual environment
+# Tạo virtual environment
 python -m venv .venv
 source .venv/bin/activate  # Linux/Mac
 # .venv\Scripts\activate   # Windows
 
-# Cai dat dependencies
+# Cài đặt dependencies
 pip install -r requirements.txt
 ```
 
-## Su dung
+## Sử dụng
 
 ```bash
 python main.py
 ```
 
-Lan dau chay, ung dung se yeu cau tao mat khau phu huynh.
+Lần đầu chạy, ứng dụng sẽ yêu cầu tạo mật khẩu phụ huynh.
 
-### Cac thao tac chinh
+### Các thao tác chính
 
-| Thao tac | Cach thuc |
+| Thao tác | Cách thức |
 |---|---|
-| Mo Dashboard | Nhan dup vao icon tray hoac click phai > "Mo Dashboard" |
-| Tam dung giam sat | Click phai icon tray > "Tam dung giam sat" |
-| Thoat ung dung | Click phai icon tray > "Thoat" (can mat khau) |
-| Xem log | Mo Dashboard > chon ngay |
-| Cai dat | Mo Dashboard > Settings |
+| Mở Dashboard | Nhấn đúp vào icon tray hoặc click phải > "Mở Dashboard" |
+| Tạm dừng giám sát | Click phải icon tray > "Tạm dừng giám sát" |
+| Thoát ứng dụng | Click phải icon tray > "Thoát" (cần mật khẩu) |
+| Xem log | Mở Dashboard > chọn ngày |
+| Cài đặt | Mở Dashboard > Settings |
 
-## Cau truc du an
+## Cấu trúc dự án
 
 ```
 KeyLogger/
-├── main.py                 # Entry point
-├── config.py               # Quan ly cau hinh + mat khau
+├── main.py                 # Điểm khởi chạy
+├── config.py               # Quản lý cấu hình + mật khẩu
 ├── requirements.txt        # Dependencies
 ├── core/
-│   ├── key_convert.py      # Chuyen doi phim → ky tu
-│   ├── key_monitor.py      # Keyboard monitoring (thread rieng)
-│   ├── log_manager.py      # Luu log ma hoa AES
-│   └── alert_manager.py    # Canh bao tu khoa
+│   ├── key_convert.py      # Chuyển đổi phím → ký tự
+│   ├── key_monitor.py      # Giám sát bàn phím (thread riêng)
+│   ├── log_manager.py      # Lưu log mã hoá AES
+│   └── alert_manager.py    # Cảnh báo từ khoá
 ├── ui/
 │   ├── tray_icon.py        # System tray icon
-│   ├── login_dialog.py     # Dialog dang nhap phu huynh
-│   ├── main_window.py      # Dashboard chinh
-│   └── settings_dialog.py  # Cai dat ung dung
+│   ├── login_dialog.py     # Dialog đăng nhập phụ huynh
+│   ├── main_window.py      # Dashboard chính
+│   └── settings_dialog.py  # Cài đặt ứng dụng
 └── tests/
     ├── test_key_convert.py
     ├── test_log_manager.py
     └── test_alert_manager.py
 ```
 
-## Chay tests
+## Chạy tests
 
 ```bash
 python -m pytest tests/ -v
 ```
 
-## Luu y bao mat
+## Lưu ý bảo mật
 
-- Ung dung nay duoc thiet ke **minh bach** — luon hien thi icon tray
-- Khong co co che an quy trinh hay rootkit
-- Du lieu duoc ma hoa de bao ve quyen rieng tu
-- Chi su dung voi muc dich giam sat con cai hop phap
+- Ứng dụng này được thiết kế **minh bạch** — luôn hiển thị icon tray
+- Không có cơ chế ẩn quy trình hay rootkit
+- Dữ liệu được mã hoá để bảo vệ quyền riêng tư
+- Chỉ sử dụng với mục đích giám sát con cái hợp pháp
 
-## Yeu cau he thong
+## Yêu cầu hệ thống
 
 - Python 3.10+
 - PyQt5
 - pynput
-- He dieu hanh: Windows / Linux / macOS
+- Hệ điều hành: Windows / Linux / macOS
